@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0
+
+- Add Home, Leaving home and Good night profiles with separate entity selections per tile.
+- Show the profile name and check count together, and carry the name into the detail view.
+- Add a store image illustrating the tile and detail view.
+
 ## 0.1.0
 
 - Initial read-only home checks and paged details.

@@ -1,14 +1,14 @@
-# Smart Home Check · v0.1.0
+# Smart Home Check · v0.2.0
 
 Read-only Tessera tile for up to 16 Home Assistant checks. Tap for details, tap again to cycle pages. Requires plugin API 0.32. No external services or scripts.
 
 ## Set up
 
-Add the Home status tile and select one entity per check. Use only devices expected to be closed, locked or off.
+Add the Home status tile and select one entity per check. Use only devices expected to be closed, locked or off. Choose Home, Leaving home or Good night as the tile’s profile, or keep its custom name. Each tile has its own entity selection. The profile is shown on the tile and its detail view.
 
 ## Einrichtung
 
-In Tessera die Kachel Hausstatus ab 2×2 hinzufügen. Unter Prüfung 01 bis 16 einzelne Entitäten auswählen. Freie Felder bleiben unberücksichtigt. Jede Auswahl zählt einzeln. Für unterschiedliche Räume oder Szenarien mehrere Kacheln mit eigenen Auswahlen anlegen.
+In Tessera die Kachel Hausstatus ab 2×2 hinzufügen. Unter Prüfung 01 bis 16 einzelne Entitäten auswählen. Freie Felder bleiben unberücksichtigt. Jede Auswahl zählt einzeln. Unter Prüfprofil „Zuhause“, „Haus verlassen“ oder „Gute Nacht“ wählen. Für jedes Szenario eine eigene Kachel anlegen und die dort relevanten Entitäten auswählen. Das Profil erscheint in der Kachel und der Detailansicht. Mit „Kachelname verwenden“ bleiben vorhandene Kacheln unverändert benannt. Das Display wechselt Profile durch die Auswahl der jeweiligen Kachel.
 
 - Fenster, Türen und Garagentore als binary_sensor mit passender Geräteklasse sowie offene cover und entriegelte Schlösser erscheinen rot. Bei cover auch Rollläden nur auswählen, wenn geschlossen der Sollzustand ist.
 - Feuchtigkeit, Rauch, Gas, CO und Probleme erscheinen bei on rot. Andere Binärsensoren, input_boolean, light und switch werden bei on als Hinweis gewertet. Nur Geräte auswählen, bei denen off erwünscht ist.

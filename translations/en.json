@@ -23,7 +23,12 @@
     "check13": "Check 13",
     "check14": "Check 14",
     "check15": "Check 15",
-    "check16": "Check 16"
+    "check16": "Check 16",
+    "profile": "Check profile",
+    "profile_custom": "Use tile name",
+    "profile_home": "Home",
+    "profile_away": "Leaving home",
+    "profile_night": "Good night"
   },
   "screen": {
     "ok": "All clear",
@@ -33,12 +38,12 @@
     "unknown": "Unknown",
     "alarm": "Alarm",
     "select": "Select devices",
-    "next": "Next",
-    "issues": "Issues",
-    "missing": "Unknown",
     "closed": "Closed",
     "off": "Off",
     "locked": "Locked",
-    "check": "Check"
+    "check": "Check",
+    "profile_home": "Home",
+    "profile_away": "Leaving home",
+    "profile_night": "Good night"
   }
 }

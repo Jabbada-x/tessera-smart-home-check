@@ -23,7 +23,12 @@
     "check13": "Prüfung 13",
     "check14": "Prüfung 14",
     "check15": "Prüfung 15",
-    "check16": "Prüfung 16"
+    "check16": "Prüfung 16",
+    "profile": "Prüfprofil",
+    "profile_custom": "Kachelname verwenden",
+    "profile_home": "Zuhause",
+    "profile_away": "Haus verlassen",
+    "profile_night": "Gute Nacht"
   },
   "screen": {
     "ok": "Alles OK",
@@ -33,12 +38,12 @@
     "unknown": "Unbekannt",
     "alarm": "Alarm",
     "select": "Geräte wählen",
-    "next": "Weiter",
-    "issues": "Hinweise",
-    "missing": "Unklar",
     "closed": "Zu",
     "off": "Aus",
     "locked": "Verriegelt",
-    "check": "Prüfen"
+    "check": "Prüfen",
+    "profile_home": "Zuhause",
+    "profile_away": "Haus verlassen",
+    "profile_night": "Gute Nacht"
   }
 }

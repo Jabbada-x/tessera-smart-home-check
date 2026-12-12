@@ -8,6 +8,7 @@ namespace esphome::smart_home_check {
 class SmartHomeCheck : public Component, public tessera::Plugin {
  public:
   tessera::Text selected[16];
+  tessera::Text selected_title;
   void setup() override;
   float get_setup_priority() const override { return setup_priority::DATA; }
 };

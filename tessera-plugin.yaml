@@ -1,5 +1,5 @@
 id: smart_home_check
-version: 0.1.0
+version: 0.2.0
 api: "0.32"
 icon: home-check
 maintainer: Jabbada-x
@@ -18,6 +18,15 @@ tiles:
     memory: 8192
     example: example
     options:
+      - id: profile
+        kind: choice
+        label: profile
+        default: custom
+        choices:
+          - {value: custom, label: profile_custom}
+          - {value: home, label: profile_home}
+          - {value: away, label: profile_away}
+          - {value: night, label: profile_night}
       - {id: check01, kind: entity, domains: [binary_sensor, lock, cover, switch, light, input_boolean], attributes: [device_class], label: check01}
       - {id: check02, kind: entity, domains: [binary_sensor, lock, cover, switch, light, input_boolean], attributes: [device_class], label: check02}
       - {id: check03, kind: entity, domains: [binary_sensor, lock, cover, switch, light, input_boolean], attributes: [device_class], label: check03}

@@ -21,7 +21,7 @@ struct Panel {
   Row rows[16];
   int width{}, height{}, count{}, issues{}, page{}, slots{}, gap{}, line{};
   bool details{};
-  lv_obj_t *heading{}, *summary{}, *stripe{}, *names[16]{}, *values[16]{};
+  lv_obj_t *heading{}, *status{}, *summary{}, *stripe{}, *names[16]{}, *values[16]{};
   Text title;
 
   explicit Panel(SmartHomeCheck *p) : plugin(p) {}
@@ -42,7 +42,10 @@ struct Panel {
       lv_label_set_long_mode(obj, LV_LABEL_LONG_DOT);
       return obj;
     };
-    heading = label(0, 0, w);
+    const int status_width = std::min(w / 3, ui::px(70));
+    heading = label(0, 0, w - status_width - gap);
+    status = label(w - status_width, 0, status_width);
+    lv_obj_set_style_text_align(status, LV_TEXT_ALIGN_RIGHT, 0);
     stripe = ui::block(parent, theme::TRACK);
     lv_obj_set_pos(stripe, 0, line + gap / 2);
     lv_obj_set_size(stripe, w, gap);
@@ -83,26 +86,24 @@ struct Panel {
   void draw() {
     page %= pages();
     Level level = count ? rows[0].result.level : UNKNOWN;
-    char header[144];
+    char indicator[24]{};
     if (details && pages() > 1)
-      snprintf(header, sizeof(header), "%d/%d   %s >", page+1, pages(), plugin->text("next"));
-    else if (level == UNKNOWN)
-      snprintf(header, sizeof(header), "%s · %d/%d OK", plugin->text("missing"), count-issues, count);
-    else if (issues)
-      snprintf(header, sizeof(header), "%d %s · %d/%d OK", issues, plugin->text("issues"), count-issues, count);
-    else
-      snprintf(header, sizeof(header), "%s", title.c_str());
-    ui::set_text(heading, header);
-    ui::set_tone(heading, tones[level], theme::INK);
+      snprintf(indicator, sizeof(indicator), "%d/%d >", page + 1, pages());
+    else if (count)
+      snprintf(indicator, sizeof(indicator), "%d/%d OK", count - issues, count);
+    ui::set_text(heading, title.c_str());
+    ui::set_text(status, indicator);
+    ui::set_color(heading, theme::INK);
+    ui::set_tone(status, tones[level], theme::INK);
     ui::set_fill(stripe, tones[level], theme::MUTED);
     int visible = details ? count : issues;
     char message[96]{};
     if (!count) snprintf(message, sizeof(message), "%s", plugin->text("select"));
-    else if (!visible) snprintf(message, sizeof(message), "%s\n%d/%d", plugin->text("ok"), count, count);
+    else if (!visible) snprintf(message, sizeof(message), "%s", plugin->text("ok"));
     Font font = ui::text_width(count ? plugin->text("ok") : plugin->text("select"), Font::TITLE) <= width &&
-                2*ui::line_height(Font::TITLE) <= height-line-2*gap ? Font::TITLE : Font::BODY;
+                ui::line_height(Font::TITLE) <= height-line-2*gap ? Font::TITLE : Font::BODY;
     ui::set_font(summary, font);
-    lv_obj_set_y(summary, std::max(line+2*gap, (height+line+2*gap-(count?2:1)*ui::line_height(font))/2));
+    lv_obj_set_y(summary, std::max(line+2*gap, (height+line+2*gap-ui::line_height(font))/2));
     ui::set_text(summary, message);
     ui::set_tone(summary, tones[level], theme::INK);
     for (int i = 0; i < slots; ++i) {
@@ -120,7 +121,11 @@ class CheckTile : public tessera::Tile {
   explicit CheckTile(SmartHomeCheck *p) : panel(p) {}
   void create(const tessera::TileContext &c) override {
     tile = c.tile;
-    panel.title = c.name;
+    const std::string_view profile = c.options["profile"] | "";
+    if (profile == "home") panel.title = panel.plugin->text("profile_home");
+    else if (profile == "away") panel.title = panel.plugin->text("profile_away");
+    else if (profile == "night") panel.title = panel.plugin->text("profile_night");
+    else panel.title = c.name;
     for (int i=0; i<16; ++i) {
       char key[12];
       snprintf(key, sizeof(key), "check%02d", i+1);
@@ -133,6 +138,7 @@ class CheckTile : public tessera::Tile {
   void on_tap() override {
     // CardContext has no options. Snapshot the tapped tile's selection.
     std::copy_n(panel.ids, 16, panel.plugin->selected);
+    panel.plugin->selected_title = panel.title;
     tessera::open_card(panel.plugin->plugin_id(), "details", "", tile);
   }
  private:
@@ -145,7 +151,7 @@ class Details : public tessera::Card {
   explicit Details(SmartHomeCheck *p) : panel(p) {}
   void open(const tessera::CardContext &c) override {
     std::copy_n(panel.plugin->selected, 16, panel.ids);
-    panel.title = panel.plugin->text("details");
+    panel.title = panel.plugin->selected_title;
     panel.create(c.parent, c.width, c.height, true);
   }
   void on_state(JsonObjectConst data) override { panel.update(data); }
