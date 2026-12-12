@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0
+
+- Add an optional Home Assistant script per tile with a separate confirmation screen.
+- Add issue-only, all-checks and summary views.
+- Distinguish missing, unavailable, unknown, stale and oversized data.
+- Display elapsed opening time when a valid `opened_at` attribute is available.
+
 ## 0.2.0
 
 - Add Home, Leaving home and Good night profiles with separate entity selections per tile.

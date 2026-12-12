@@ -1,5 +1,5 @@
 id: smart_home_check
-version: 0.2.0
+version: 0.3.0
 api: "0.32"
 icon: home-check
 maintainer: Jabbada-x
@@ -9,7 +9,10 @@ topics: [home]
 attributes: [ai-developed]
 boards: any
 flash_kb: 18
+permissions:
+  home_assistant_actions: [script.turn_on]
 cards:
+  - {id: script_confirm, name: script_confirm, wide: true}
   - {id: details, name: details, wide: true}
 tiles:
   - id: check
@@ -27,19 +30,29 @@ tiles:
           - {value: home, label: profile_home}
           - {value: away, label: profile_away}
           - {value: night, label: profile_night}
-      - {id: check01, kind: entity, domains: [binary_sensor, lock, cover, switch, light, input_boolean], attributes: [device_class], label: check01}
-      - {id: check02, kind: entity, domains: [binary_sensor, lock, cover, switch, light, input_boolean], attributes: [device_class], label: check02}
-      - {id: check03, kind: entity, domains: [binary_sensor, lock, cover, switch, light, input_boolean], attributes: [device_class], label: check03}
-      - {id: check04, kind: entity, domains: [binary_sensor, lock, cover, switch, light, input_boolean], attributes: [device_class], label: check04}
-      - {id: check05, kind: entity, domains: [binary_sensor, lock, cover, switch, light, input_boolean], attributes: [device_class], label: check05}
-      - {id: check06, kind: entity, domains: [binary_sensor, lock, cover, switch, light, input_boolean], attributes: [device_class], label: check06}
-      - {id: check07, kind: entity, domains: [binary_sensor, lock, cover, switch, light, input_boolean], attributes: [device_class], label: check07}
-      - {id: check08, kind: entity, domains: [binary_sensor, lock, cover, switch, light, input_boolean], attributes: [device_class], label: check08}
-      - {id: check09, kind: entity, domains: [binary_sensor, lock, cover, switch, light, input_boolean], attributes: [device_class], label: check09}
-      - {id: check10, kind: entity, domains: [binary_sensor, lock, cover, switch, light, input_boolean], attributes: [device_class], label: check10}
-      - {id: check11, kind: entity, domains: [binary_sensor, lock, cover, switch, light, input_boolean], attributes: [device_class], label: check11}
-      - {id: check12, kind: entity, domains: [binary_sensor, lock, cover, switch, light, input_boolean], attributes: [device_class], label: check12}
-      - {id: check13, kind: entity, domains: [binary_sensor, lock, cover, switch, light, input_boolean], attributes: [device_class], label: check13}
-      - {id: check14, kind: entity, domains: [binary_sensor, lock, cover, switch, light, input_boolean], attributes: [device_class], label: check14}
-      - {id: check15, kind: entity, domains: [binary_sensor, lock, cover, switch, light, input_boolean], attributes: [device_class], label: check15}
-      - {id: check16, kind: entity, domains: [binary_sensor, lock, cover, switch, light, input_boolean], attributes: [device_class], label: check16}
+      - id: display
+        kind: choice
+        label: display
+        default: issues
+        choices:
+          - {value: issues, label: display_issues}
+          - {value: all, label: display_all}
+          - {value: summary, label: display_summary}
+      - {id: show_duration, kind: toggle, default: false, label: show_duration}
+      - {id: script, kind: entity, domains: [script], label: script}
+      - {id: check01, kind: entity, domains: [binary_sensor, lock, cover, switch, light, input_boolean], attributes: [device_class, opened_at], label: check01}
+      - {id: check02, kind: entity, domains: [binary_sensor, lock, cover, switch, light, input_boolean], attributes: [device_class, opened_at], label: check02}
+      - {id: check03, kind: entity, domains: [binary_sensor, lock, cover, switch, light, input_boolean], attributes: [device_class, opened_at], label: check03}
+      - {id: check04, kind: entity, domains: [binary_sensor, lock, cover, switch, light, input_boolean], attributes: [device_class, opened_at], label: check04}
+      - {id: check05, kind: entity, domains: [binary_sensor, lock, cover, switch, light, input_boolean], attributes: [device_class, opened_at], label: check05}
+      - {id: check06, kind: entity, domains: [binary_sensor, lock, cover, switch, light, input_boolean], attributes: [device_class, opened_at], label: check06}
+      - {id: check07, kind: entity, domains: [binary_sensor, lock, cover, switch, light, input_boolean], attributes: [device_class, opened_at], label: check07}
+      - {id: check08, kind: entity, domains: [binary_sensor, lock, cover, switch, light, input_boolean], attributes: [device_class, opened_at], label: check08}
+      - {id: check09, kind: entity, domains: [binary_sensor, lock, cover, switch, light, input_boolean], attributes: [device_class, opened_at], label: check09}
+      - {id: check10, kind: entity, domains: [binary_sensor, lock, cover, switch, light, input_boolean], attributes: [device_class, opened_at], label: check10}
+      - {id: check11, kind: entity, domains: [binary_sensor, lock, cover, switch, light, input_boolean], attributes: [device_class, opened_at], label: check11}
+      - {id: check12, kind: entity, domains: [binary_sensor, lock, cover, switch, light, input_boolean], attributes: [device_class, opened_at], label: check12}
+      - {id: check13, kind: entity, domains: [binary_sensor, lock, cover, switch, light, input_boolean], attributes: [device_class, opened_at], label: check13}
+      - {id: check14, kind: entity, domains: [binary_sensor, lock, cover, switch, light, input_boolean], attributes: [device_class, opened_at], label: check14}
+      - {id: check15, kind: entity, domains: [binary_sensor, lock, cover, switch, light, input_boolean], attributes: [device_class, opened_at], label: check15}
+      - {id: check16, kind: entity, domains: [binary_sensor, lock, cover, switch, light, input_boolean], attributes: [device_class, opened_at], label: check16}

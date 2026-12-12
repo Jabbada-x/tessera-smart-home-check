@@ -1,7 +1,7 @@
 tiles:
   - tile: check
     name: Leaving home
-    options: {profile: away, check01: binary_sensor.patio, check02: light.office, check03: lock.front, check04: switch.coffee}
+    options: {profile: away, show_duration: true, script: script.leaving_home, check01: binary_sensor.patio, check02: light.office, check03: lock.front, check04: switch.coffee}
     sizes: [2x2, 2x3, 3x3, full]
   - tile: check
     name: Home
@@ -9,10 +9,11 @@ tiles:
     sizes: [2x2, 3x3]
   - tile: check
     name: Good night
-    options: {profile: night, check01: lock.front, check02: light.bed}
+    options: {profile: night, display: summary, check01: lock.front, check02: light.bed}
     sizes: [2x2]
 states:
-  binary_sensor.patio: {name: Patio door, state: 'on', attributes: {device_class: door}}
+  script.leaving_home: {name: Leaving home, state: "off"}
+  binary_sensor.patio: {name: Patio door, state: 'on', attributes: {device_class: door, opened_at: 1791410100}}
   light.office: {name: Office light, state: 'on'}
   lock.front: {name: Front door, state: locked}
   switch.coffee: {name: Coffee maker, state: 'off'}

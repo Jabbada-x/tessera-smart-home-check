@@ -9,6 +9,9 @@ class SmartHomeCheck : public Component, public tessera::Plugin {
  public:
   tessera::Text selected[16];
   tessera::Text selected_title;
+  tessera::Text selected_script;
+  tessera::Text selected_script_name;
+  bool selected_duration{};
   void setup() override;
   float get_setup_priority() const override { return setup_priority::DATA; }
 };

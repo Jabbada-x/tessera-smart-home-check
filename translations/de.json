@@ -28,7 +28,14 @@
     "profile_custom": "Kachelname verwenden",
     "profile_home": "Zuhause",
     "profile_away": "Haus verlassen",
-    "profile_night": "Gute Nacht"
+    "profile_night": "Gute Nacht",
+    "display": "Anzeige",
+    "display_issues": "Nur Auffälligkeiten",
+    "display_all": "Alle Prüfungen",
+    "display_summary": "Nur Zusammenfassung",
+    "show_duration": "Öffnungsdauer anzeigen",
+    "script": "HA-Skript (optional)",
+    "script_confirm": "Skript bestätigen"
   },
   "screen": {
     "ok": "Alles OK",
@@ -44,6 +51,23 @@
     "check": "Prüfen",
     "profile_home": "Zuhause",
     "profile_away": "Haus verlassen",
-    "profile_night": "Gute Nacht"
+    "profile_night": "Gute Nacht",
+    "no_data": "Keine Daten",
+    "unavailable": "Nicht verfügbar",
+    "too_large": "Daten zu groß",
+    "wrong_entity": "Falsche Entität",
+    "stale": "Veraltete Daten",
+    "run_script": "Skript ausführen",
+    "run": "Ausführen",
+    "cancel": "Abbrechen",
+    "sent": "Skriptaufruf gesendet",
+    "send_failed": "Skriptaufruf nicht gesendet",
+    "duration_min": "min",
+    "duration_hour": "Std.",
+    "duration_day": "T.",
+    "summary_critical": "Kritischer Zustand",
+    "summary_unknown": "Daten unvollständig",
+    "summary_note": "Geräte aktiv",
+    "confirm_script": "Skript bestätigen"
   }
 }

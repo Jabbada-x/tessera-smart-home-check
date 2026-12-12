@@ -20,5 +20,15 @@ int main() {
   assert(evaluate("cover","","closed").level == OK);
   assert(evaluate("cover","","open").level == CRITICAL);
   assert(evaluate("cover","","opening").level == UNKNOWN);
+  assert(std::string_view(evaluate("binary_sensor", "window", "").key) == "no_data");
+  assert(std::string_view(evaluate("binary_sensor", "window", "unavailable").key) == "unavailable");
+  assert(std::string_view(evaluate("binary_sensor", "window", "unknown").key) == "unknown");
+  assert(std::string_view(evaluate("binary_sensor", "window", "", "too_large").key) == "too_large");
+  assert(evaluate("binary_sensor", "window", "off", "", true).level == UNKNOWN);
+  uint32_t minutes = 0;
+  assert(opening_minutes(1790000000, 1790000180, minutes) && minutes == 3);
+  assert(!opening_minutes(1790000001, 1790000000, minutes));
+  assert(!opening_minutes(0, 1790000000, minutes));
+  assert(!opening_minutes(1790000000, 0, minutes));
   static_assert(CRITICAL > UNKNOWN && UNKNOWN > NOTE && NOTE > OK);
 }

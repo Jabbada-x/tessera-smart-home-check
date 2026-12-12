@@ -28,7 +28,14 @@
     "profile_custom": "Use tile name",
     "profile_home": "Home",
     "profile_away": "Leaving home",
-    "profile_night": "Good night"
+    "profile_night": "Good night",
+    "display": "Display",
+    "display_issues": "Issues only",
+    "display_all": "All checks",
+    "display_summary": "Summary only",
+    "show_duration": "Show opening duration",
+    "script": "HA script (optional)",
+    "script_confirm": "Confirm script"
   },
   "screen": {
     "ok": "All clear",
@@ -44,6 +51,23 @@
     "check": "Check",
     "profile_home": "Home",
     "profile_away": "Leaving home",
-    "profile_night": "Good night"
+    "profile_night": "Good night",
+    "no_data": "No data",
+    "unavailable": "Unavailable",
+    "too_large": "Data too large",
+    "wrong_entity": "Wrong entity",
+    "stale": "Stale data",
+    "run_script": "Run script",
+    "run": "Run",
+    "cancel": "Cancel",
+    "sent": "Script request sent",
+    "send_failed": "Script request could not be sent",
+    "duration_min": "min",
+    "duration_hour": "h",
+    "duration_day": "d",
+    "summary_critical": "Critical state",
+    "summary_unknown": "Incomplete data",
+    "summary_note": "Devices active",
+    "confirm_script": "Confirm script"
   }
 }
