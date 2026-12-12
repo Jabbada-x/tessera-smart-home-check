@@ -1,0 +1,44 @@
+{
+  "_meta": {
+    "name": "Deutsch"
+  },
+  "app": {
+    "name": "Smart Home Check",
+    "tile_name": "Hausstatus",
+    "summary": "Zeigt offene Fenster, unverschlossene Türen und aktive Geräte nach Priorität.",
+    "details": "Details",
+    "example": "2 Hinweise",
+    "check01": "Prüfung 01",
+    "check02": "Prüfung 02",
+    "check03": "Prüfung 03",
+    "check04": "Prüfung 04",
+    "check05": "Prüfung 05",
+    "check06": "Prüfung 06",
+    "check07": "Prüfung 07",
+    "check08": "Prüfung 08",
+    "check09": "Prüfung 09",
+    "check10": "Prüfung 10",
+    "check11": "Prüfung 11",
+    "check12": "Prüfung 12",
+    "check13": "Prüfung 13",
+    "check14": "Prüfung 14",
+    "check15": "Prüfung 15",
+    "check16": "Prüfung 16"
+  },
+  "screen": {
+    "ok": "Alles OK",
+    "open": "Offen",
+    "unlocked": "Entriegelt",
+    "active": "Aktiv",
+    "unknown": "Unbekannt",
+    "alarm": "Alarm",
+    "select": "Geräte wählen",
+    "next": "Weiter",
+    "issues": "Hinweise",
+    "missing": "Unklar",
+    "closed": "Zu",
+    "off": "Aus",
+    "locked": "Verriegelt",
+    "check": "Prüfen"
+  }
+}

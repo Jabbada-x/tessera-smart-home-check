@@ -1,0 +1,44 @@
+{
+  "_meta": {
+    "name": "English"
+  },
+  "app": {
+    "name": "Smart Home Check",
+    "tile_name": "Home status",
+    "summary": "See open windows, unlocked doors and active devices by priority.",
+    "details": "Details",
+    "example": "2 issues",
+    "check01": "Check 01",
+    "check02": "Check 02",
+    "check03": "Check 03",
+    "check04": "Check 04",
+    "check05": "Check 05",
+    "check06": "Check 06",
+    "check07": "Check 07",
+    "check08": "Check 08",
+    "check09": "Check 09",
+    "check10": "Check 10",
+    "check11": "Check 11",
+    "check12": "Check 12",
+    "check13": "Check 13",
+    "check14": "Check 14",
+    "check15": "Check 15",
+    "check16": "Check 16"
+  },
+  "screen": {
+    "ok": "All clear",
+    "open": "Open",
+    "unlocked": "Unlocked",
+    "active": "Active",
+    "unknown": "Unknown",
+    "alarm": "Alarm",
+    "select": "Select devices",
+    "next": "Next",
+    "issues": "Issues",
+    "missing": "Unknown",
+    "closed": "Closed",
+    "off": "Off",
+    "locked": "Locked",
+    "check": "Check"
+  }
+}

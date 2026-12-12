@@ -1,0 +1,19 @@
+tiles:
+  - tile: check
+    name: Hausstatus
+    options: {check01: binary_sensor.patio, check02: light.office, check03: lock.front, check04: switch.coffee}
+    sizes: [2x2, 2x3, 3x3, full]
+  - tile: check
+    name: Zuhause
+    options: {check01: lock.front, check02: switch.coffee}
+    sizes: [2x2, 3x3]
+  - tile: check
+    name: Nacht
+    options: {check01: lock.front, check02: light.bed}
+    sizes: [2x2]
+states:
+  binary_sensor.patio: {name: Terrassentür, state: 'on', attributes: {device_class: door}}
+  light.office: {name: Bürolicht, state: 'on'}
+  lock.front: {name: Haustür, state: locked}
+  switch.coffee: {name: Kaffee, state: 'off'}
+  light.bed: {name: Bett, state: unavailable}
